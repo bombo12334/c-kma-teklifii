@@ -1,0 +1,262 @@
+index.html<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nazım'a Bir Soru 💙</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(180deg,#02142b,#063c7a,#0a5bb8);
+    color:white;
+    overflow-x:hidden;
+}
+
+.hearts{
+    position:fixed;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+}
+
+.heart{
+    position:absolute;
+    animation:float 8s linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+    20%{
+        opacity:1;
+    }
+    to{
+        transform:translateY(-120px);
+        opacity:0;
+    }
+}
+
+.container{
+    width:90%;
+    max-width:700px;
+    margin:auto;
+    padding:30px 15px;
+}
+
+.card{
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(10px);
+    border-radius:25px;
+    padding:25px;
+    box-shadow:0 0 30px rgba(126,200,255,.3);
+}
+
+h1{
+    text-align:center;
+    color:#9ed9ff;
+    margin-bottom:25px;
+}
+
+.message{
+    line-height:1.9;
+    text-align:center;
+    font-size:1rem;
+}
+
+.question{
+    text-align:center;
+    margin-top:35px;
+    font-size:2rem;
+    font-weight:bold;
+    color:#9ed9ff;
+}
+
+.buttons{
+    text-align:center;
+    margin-top:25px;
+}
+
+.choice-btn{
+    border:none;
+    padding:15px 30px;
+    border-radius:50px;
+    font-size:1.1rem;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.yes{
+    background:#7ec8ff;
+    color:#001a33;
+}
+
+.no{
+    background:white;
+    color:#001a33;
+}
+
+#result{
+    text-align:center;
+    margin-top:30px;
+    min-height:70px;
+    color:#9ed9ff;
+    font-weight:bold;
+    font-size:1.2rem;
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="container">
+<div class="card">
+
+<h1>💙 Sana Söylemek İstediklerim 💙</h1>
+
+<div class="message">
+
+Öncelikle bu yazıyı dün hazırlayamadığım için özür dilemek istiyorum.
+Çok yapmak istemiştim ama bugüne nasipmiş.
+
+<br><br>
+
+Nazım, seni gerçekten çok seviyorum ve sana uzun süredir bir aşk besliyorum.
+Bu basit bir duygu değil.
+
+<br><br>
+
+Burada ne kadar anlatsam da belki tam ifade edemem ama eğer bir şans varsa sonuna kadar denemek istiyorum.
+
+<br><br>
+
+Biliyorum beni tam olarak tanımıyorsun.
+Ama gerçekten kötü biri değilim.
+Sana her koşulda sadık olacağıma söz verebilirim.
+
+<br><br>
+
+Seni çok seviyorum ve her koşulda yanında olmak istiyorum.
+İnanıp inanmamak sana kalmış ama sadece bir kez bana şans vermeni istiyorum.
+
+<br><br>
+
+gerçekten kötü birisi değilim ve her şeyi yapıcam.
+Buna söz veriyorum.
+
+<br><br>
+
+Bu yüzden sana bir kez daha soruyorum...
+
+</div>
+
+<div class="question">
+Benimle çıkar mısın? 💙
+</div>
+
+<div class="buttons">
+<button id="yesBtn" class="choice-btn yes">Evet 💙</button>
+<button id="noBtn" class="choice-btn no">Hayır</button>
+</div>
+
+<div id="result"></div>
+
+</div>
+</div>
+
+<script>
+
+function createHeart(){
+    const heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="💙";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(15+Math.random()*25)+"px";
+    heart.style.animationDuration=(5+Math.random()*5)+"s";
+
+    document.getElementById("hearts").appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },10000);
+}
+
+setInterval(createHeart,400);
+
+const noBtn=document.getElementById("noBtn");
+const yesBtn=document.getElementById("yesBtn");
+const result=document.getElementById("result");
+
+const messages=[
+" Emin misin?",
+"💙 Bir daha düşün...",
+" Göktuğ çok üzülür...",
+" Lütfen bir şans ver...",
+"💙 Belki de evet demelisin...",
+" Hâlâ kaçıyorsun...",
+" Bir kere denesek olmaz mı?",
+"💙 Lütfen evet de..."
+];
+
+let current=0;
+let noStarted=false;
+
+function moveButton(){
+
+    if(!noStarted){
+        noStarted=true;
+        noBtn.style.position="fixed";
+    }
+
+    const maxX=window.innerWidth-140;
+    const maxY=window.innerHeight-100;
+
+    noBtn.style.left=Math.random()*maxX+"px";
+    noBtn.style.top=Math.random()*maxY+"px";
+
+    result.innerHTML=messages[current];
+
+    current++;
+
+    if(current>=messages.length){
+        current=0;
+    }
+}
+
+noBtn.addEventListener("mouseover",moveButton);
+noBtn.addEventListener("touchstart",moveButton);
+noBtn.addEventListener("click",moveButton);
+
+yesBtn.addEventListener("click",()=>{
+
+    noBtn.style.display="none";
+
+    result.innerHTML=`
+    💙 Dünyanın en güzel eveti💙
+    <br><br>
+    Seni mutlu etmek için elimden geleni yapacağım. ✨
+    `;
+
+    for(let i=0;i<120;i++){
+        setTimeout(createHeart,i*60);
+    }
+
+    document.body.style.background=
+    "linear-gradient(180deg,#02142b,#0d6efd,#8fd3ff)";
+});
+
+</script>
+
+</body>
+</html>
